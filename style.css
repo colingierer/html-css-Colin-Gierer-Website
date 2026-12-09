@@ -1,6 +1,5 @@
 /* GENERAL */
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
 
 * {
     margin:0;
@@ -8,7 +7,7 @@
 }
 
 body{
-    font-family: "Poppins", sans-serif;
+    font-family: "Poppins", "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
 }
 
 html {
@@ -781,14 +780,50 @@ footer p {
 
 /* Project card text built from portfolio-data.js */
 .project-summary,
-.project-meta,
 .project-tools {
     text-align: center;
     margin: 0.5rem 0;
 }
 
-.project-meta,
 .project-tools {
     font-size: 0.9rem;
     color: rgb(85, 85, 85);
+}
+
+/* Cards in a row share one height; buttons sit at the bottom of each card */
+#projects .experience-details-container {
+    align-items: stretch;
+}
+#projects .details-container {
+    display: flex;
+    flex-direction: column;
+}
+#projects .btn-container {
+    margin-top: auto;
+    padding-top: 1rem;
+}
+
+/* Card buttons are links, so give them the same shape as the site's buttons */
+a.project-btn {
+    display: inline-block;
+    box-sizing: border-box;
+    text-align: center;
+    text-decoration: none;
+    width: auto;
+    min-width: 8rem;
+    padding: 1rem 1.25rem;
+}
+a.project-btn:hover {
+    color: white;
+}
+
+/* Keep tall screenshots (like the phone app) from stretching their row */
+#projects .project-img {
+    max-height: 220px;
+    object-fit: cover;
+    object-position: top;
+}
+
+#projects .color-container {
+    height: auto;
 }

@@ -15,28 +15,21 @@ function buildProjectCards() {
         card.className = "details-container color-container";
         card.id = item.id;
 
-        const imgWrap = document.createElement("div");
-        imgWrap.className = "article-container";
-        const img = document.createElement("img");
-        img.src = "./assets/" + item.image;
-        img.alt = item.imageAlt;
-        img.className = "project-img";
-        imgWrap.appendChild(img);
-        card.appendChild(imgWrap);
+        if (item.image) {
+            const imgWrap = document.createElement("div");
+            imgWrap.className = "article-container";
+            const img = document.createElement("img");
+            img.src = "./images/" + item.image;
+            img.alt = item.imageAlt || item.title;
+            img.className = "project-img";
+            imgWrap.appendChild(img);
+            card.appendChild(imgWrap);
+        }
 
         const title = document.createElement("h2");
         title.className = "experience-sub-title project-title";
         title.textContent = item.title;
         card.appendChild(title);
-
-        const meta = [item.week ? "Week " + item.week : "", item.audience]
-            .filter(Boolean).join(" · ");
-        if (meta) {
-            const metaP = document.createElement("p");
-            metaP.className = "project-meta";
-            metaP.textContent = meta;
-            card.appendChild(metaP);
-        }
 
         if (item.summary) {
             const summary = document.createElement("p");
@@ -53,7 +46,7 @@ function buildProjectCards() {
 
         const btns = document.createElement("div");
         btns.className = "btn-container";
-        if (item.link) btns.appendChild(makeButton("Github", item.link));
+        if (item.link) btns.appendChild(makeButton("View Artifact", item.link));
         if (item.howMadeLink) btns.appendChild(makeButton("How this was made", item.howMadeLink));
 
         card.appendChild(btns);
@@ -62,12 +55,13 @@ function buildProjectCards() {
 }
 
 function makeButton(label, url) {
-    const btn = document.createElement("button");
+    // A real link (not a button) so artifacts open in a new tab and work offline from the zip.
+    const btn = document.createElement("a");
     btn.className = "btn btn-color-2 project-btn";
     btn.textContent = label;
-    btn.addEventListener("click", function () {
-        location.href = url;
-    });
+    btn.href = url;
+    btn.target = "_blank";
+    btn.rel = "noopener";
     return btn;
 }
 
